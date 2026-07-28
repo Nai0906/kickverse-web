@@ -1,0 +1,424 @@
+﻿/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8f5f3;
+    color: #2f2927;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   SECCIÓN DEL CATÁLOGO
+========================================= */
+
+.seccion-catalogo {
+    padding: 70px 5%;
+    background-color: #f8f5f3;
+}
+
+.titulo-seccion {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+    .titulo-seccion p {
+        margin-bottom: 4px;
+        color: #c98270;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .titulo-seccion h2 {
+        color: #2f2927;
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.contenedor-buscador {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+#buscador {
+    width: min(100%, 520px);
+    padding: 15px 20px;
+    border: 1px solid #ded4d0;
+    border-radius: 30px;
+    background-color: #ffffff;
+    color: #2f2927;
+    font-size: 15px;
+    outline: none;
+    box-shadow: 0 6px 18px rgba(47, 41, 39, 0.06);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+    #buscador:focus {
+        border-color: #c98270;
+        box-shadow: 0 8px 22px rgba(201, 130, 112, 0.18);
+    }
+
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 38px;
+}
+
+.filtro,
+.opcion-marca,
+.opcion-categoria {
+    padding: 10px 18px;
+    border: 1px solid #d8ccc7;
+    border-radius: 25px;
+    background-color: #ffffff;
+    color: #413936;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+    .filtro:hover,
+    .opcion-marca:hover,
+    .opcion-categoria:hover {
+        border-color: #c98270;
+        color: #c98270;
+        transform: translateY(-2px);
+    }
+
+    .filtro.activo,
+    .opcion-marca.activo,
+    .opcion-categoria.activo {
+        border-color: #c98270;
+        background-color: #c98270;
+        color: #ffffff;
+    }
+
+
+/* =========================================
+   CUADRÍCULA DE PRODUCTOS
+========================================= */
+
+.catalogo-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: min(100%, 1400px);
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   TARJETA DEL PRODUCTO
+========================================= */
+
+.producto {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    border: 1px solid rgba(47, 41, 39, 0.07);
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 30px rgba(47, 41, 39, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .producto:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 18px 38px rgba(47, 41, 39, 0.14);
+    }
+
+
+/* =========================================
+   IMAGEN
+========================================= */
+
+.contenedor-imagen {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    background-color: #f0ece9;
+}
+
+    .contenedor-imagen img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+    }
+
+.producto:hover .contenedor-imagen img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   ETIQUETAS
+========================================= */
+
+.estado {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    left: 16px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background-color: #c98270;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.13);
+}
+
+.etiqueta-nuevo {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background-color: #2f2927;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   INFORMACIÓN
+========================================= */
+
+.informacion-producto {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.marca {
+    margin-bottom: 6px;
+    color: #c98270;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.informacion-producto h3 {
+    margin-bottom: 10px;
+    color: #2f2927;
+    font-size: 22px;
+    line-height: 1.25;
+}
+
+.descripcion {
+    margin-bottom: 16px;
+    color: #6f6561;
+    font-size: 14px;
+}
+
+.detalles-producto {
+    margin-bottom: 18px;
+}
+
+    .detalles-producto p {
+        margin-bottom: 5px;
+        color: #4d4542;
+        font-size: 14px;
+    }
+
+.precio {
+    margin-top: auto;
+    margin-bottom: 15px;
+    color: #c98270;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   BOTÓN WHATSAPP DEL PRODUCTO
+========================================= */
+
+.boton-consultar {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: #2f2927;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(47, 41, 39, 0.18);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .boton-consultar:hover {
+        background-color: #c98270;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(201, 130, 112, 0.3);
+    }
+
+    .boton-consultar:active {
+        transform: translateY(0);
+    }
+
+
+/* =========================================
+   MENSAJE SIN RESULTADOS
+========================================= */
+
+.sin-resultados {
+    display: none;
+    margin-top: 30px;
+    color: #6d625e;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+/* =========================================
+   CONTACTO
+========================================= */
+
+.contacto {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 8%;
+    background-color: #efd7cf;
+}
+
+.informacion-contacto,
+.datos-contacto {
+    flex: 1;
+}
+
+.texto-contacto {
+    margin-bottom: 6px;
+    color: #b96f5e;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.contacto h2 {
+    margin-bottom: 14px;
+    color: #2f2927;
+    font-size: 32px;
+}
+
+.contacto p {
+    margin-bottom: 10px;
+    color: #514744;
+}
+
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.pie-pagina {
+    padding: 34px 20px;
+    background-color: #2f2927;
+    color: #ffffff;
+    text-align: center;
+}
+
+    .pie-pagina h3 {
+        margin-bottom: 8px;
+    }
+
+    .pie-pagina p {
+        margin-bottom: 5px;
+        color: #ddd3cf;
+        font-size: 14px;
+    }
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .catalogo-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .seccion-catalogo {
+        padding: 55px 18px;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 30px;
+    }
+
+    .catalogo-productos {
+        grid-template-columns: 1fr;
+    }
+
+    .contenedor-imagen {
+        height: 280px;
+    }
+
+    .contacto {
+        flex-direction: column;
+        padding: 50px 24px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .titulo-seccion h2 {
+        font-size: 26px;
+    }
+
+    .contenedor-imagen {
+        height: 240px;
+    }
+
+    .informacion-producto {
+        padding: 18px;
+    }
+}

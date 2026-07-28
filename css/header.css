@@ -1,0 +1,98 @@
+﻿/* Encabezado y menú principal */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background-color: #ffffff;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.08);
+}
+
+.logo h1 {
+    margin: 0;
+    color: #c98d7b;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.logo p {
+    margin-top: 5px;
+    color: #777777;
+    font-size: 14px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+    .menu a,
+    .boton-menu {
+        color: #292525;
+        text-decoration: none;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+.boton-menu {
+    padding: 8px 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+    .menu a:hover,
+    .boton-menu:hover {
+        color: #c98d7b;
+    }
+
+/* Menús desplegables */
+
+.menu-desplegable {
+    position: relative;
+}
+
+.contenido-desplegable {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 1100;
+    display: none;
+    min-width: 230px;
+    max-height: 390px;
+    padding: 10px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #f0e8e5;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+.menu-desplegable:hover .contenido-desplegable {
+    display: block;
+}
+
+.contenido-desplegable button {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 9px;
+    background-color: transparent;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+    .contenido-desplegable button:hover {
+        background-color: #f9ebe6;
+        color: #ad7464;
+    }
